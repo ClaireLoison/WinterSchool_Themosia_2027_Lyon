@@ -4,6 +4,23 @@
 ## Dates
 - mi octobre : ouverture inscription ?
 - fin novembre : liste des inscrits
+
+| NOM | Prénom | mail | position | labo | Ville |
+|---|---|---|---|---|---|
+| VERGAS | Ximena | ximena.vargas@im2np.fr | PhD | ISM2 | Marseille |
+| LOW | Jensie | jensie.low@univ-grenoble-alpes.fr | PhD | Rolf et ANne | Grenoble |
+| TEMEY | Maewenn | maewenn.temey@ens-lyon.fr | PhD | LCH | Lyon |
+| GRINCOURT | Remi | remi.grincourt@ens-lyon.fr | PhD | ISA | Lyon |
+| LAPLANCHE | Ysée | ysee.laplanche@ens-lyon.fr | M2 | ENSL | Lyon |
+| OLLIER | Theo | theo.ollier@ens-lyon.fr | M2 | ENSL | Lyon |
+| MOUTTE--MILLOT | Marin | marin.moutte--millot@ens-lyon.fr | M2 | ENSL | Lyon |
+| CAPUTO | Dimtri | dimitri.caputo@univ-grenoble-alpes.fr | Post-doc | - | Grenoble |
+| SMATI | Sabrina | sabrinasmati.ss@gmail.com | ?? | ?? | ?? |
+| BURGARD | Victor | victor.burgard@ens-lyon.fr | M2 | ENSL | Lyon |
+| TAHIR | Zeeshan | zeeshan.tahir@etu.univ-lyon1.fr | M2 | UCBL | Villeurbanne |
+| HAFIZ | Shams | hafiz-luqman.shams@etu.univ-lyon1.fr | M2 | UCBL | Villeurbanne |
+| ONUOHA | Ojikeme | ejikeme.onuoha@etu.univ-lyon1.fr | M2 | UCBL | Villeurbanne |
+
 - 18-22 january 2027 : course
 
 ## TODO
