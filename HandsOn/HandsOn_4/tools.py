@@ -14,6 +14,7 @@ import glob
 import deeptime
 import random
 import mdtraj as md
+from scipy.stats import gaussian_kde
 
 #============================
 
@@ -32,6 +33,47 @@ def feat_ca_distances(trajectory, topology):
     ca_dist = scaler.fit_transform(ca_dist)
     return ca_dist
 
+#=============================
+
+
+
+def com_domains_distance(trajectory, ATOMS, MASSES, pairs):
+    """
+    Calculate the center of mass distances between 
+    specified pairs of domains in a trajectory.  
+    
+    Input:
+        trajectory: mdtraj.Trajectory 
+        ATOMS: dictionary of atom indices for each domain
+        MASSES: array of atomic masses
+        pairs: list of tuples specifying pairs of domains to calculate distances for
+
+    Output:
+        numpy array of shape (n_frames, n_pairs) 
+        containing the distances 
+        between the centers of mass of the specified domain pairs for each frame in the trajectory.
+    """
+    #print(f"Calculating COM distances for {len(pairs)} pairs : {pairs}")
+    #print(f"Trajectory has {trajectory.n_frames} frames and {trajectory.n_atoms} atoms.")
+    distances = []
+    for pair in pairs:
+        domain1, domain2 = pair
+        indices1 = ATOMS[domain1]
+        indices2 = ATOMS[domain2]
+
+        # Calculate the center of mass for each domain
+        com1 = np.average(trajectory.xyz[:, indices1, :], axis=1, weights=MASSES[indices1])     
+        com2 = np.average(trajectory.xyz[:, indices2, :], axis=1, weights=MASSES[indices2])
+
+        # Calculate the distance between the centers of mass
+        distance = np.float32(np.linalg.norm(com1 - com2, axis=1))
+        distances.append(distance)
+
+        #print(f"Calculated COM distance for pair {domain1}-{domain2} with shape {distance.shape}")
+
+    #print(f"Final distances array shape: {np.column_stack(distances).shape}")
+
+    return np.column_stack(distances)   
 
 #============================
 
@@ -72,7 +114,7 @@ def plot_rmsd(rmsd,features_output_path,save_gf=True,comment=""):
 
 #============================
 
-def pmf_calculation(x,y):
+def pmf_calculation(x,y,kT=1.0):
     xy = np.vstack([x, y])
     kde = gaussian_kde(xy)
     pmf = -kT * np.log(kde(xy))
@@ -127,7 +169,7 @@ def visualize_trajectory_with_vmd(pdb_file, trajnames, dir="."):
     with open(vmdsource, "w") as f:
         for filename in trajnames:
             if filename.endswith(".dcd"):
-                f.write(f"mol load pdb {pdb_file} dcd {filename}\n")
+                f.write(f"mol load pdb {pdb_file} dcd {filename} \n")
                 f.write("mol representation NewCartoon\n")
                 f.write("mol color Structure\n")
                 f.write("mol addrep top\n")
