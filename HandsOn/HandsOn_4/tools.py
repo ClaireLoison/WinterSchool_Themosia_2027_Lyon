@@ -16,6 +16,11 @@ import random
 import mdtraj as md
 
 #============================
+
+
+
+
+#============================
 def feat_ca_distances(trajectory, topology):
     feat = coordinates.featurizer(topology)
     ca_indices = [a.index for a in mdtraj.load(topology).topology.atoms if a.name == "CA"]
@@ -109,35 +114,32 @@ def domain_backbone_indices(top, ranges):
 
 
 #============================
-def visualize_trajectory_with_vmd(pdb_file, trajnames):
+def visualize_trajectory_with_vmd(pdb_file, trajnames, dir="."):
     """
     Visualize a trajectory using VMD.
     
     Parameters:
     traj_filename (list of str): The trajectory filenames to visualize.
     pdb_file (str): Path to the PDB file for the structure.
+    dir (str): Directory where the VMD command file will be saved.
     """
+    vmdsource = os.path.join(dir, "vmd_commands.tcl")
+    with open(vmdsource, "w") as f:
+        for filename in trajnames:
+            if filename.endswith(".dcd"):
+                f.write(f"mol load pdb {pdb_file} dcd {filename}\n")
+                f.write("mol representation NewCartoon\n")
+                f.write("mol color Structure\n")
+                f.write("mol addrep top\n")
+                f.write("mol delrep  0 top\n")
+            else:
+                print(f"File {filename} is not a DCD file. Skipping.")
+        f.write("display resetview\n")
 
     vmd = pexpect.spawn("vmd") # Ou "/chemin/vers/le/programme"
     vmd.expect("vmd > ")
-    for filename in trajnames:
-        if not os.path.exists(filename):
-            print(f"File {filename} does not exist. Skipping.")
-            continue
-        if not os.path.exists(pdb_file):
-            print(f"PDB file {pdb_file} does not exist. Skipping.")
-            continue
-        if filename.endswith(".dcd"):
-            vmd.sendline(f"mol load pdb {pdb_file} dcd {filename}")
-            vmd.expect("vmd > ")
-            vmd.sendline("mol representation NewCartoon ")
-            vmd.expect("vmd > ")
-            vmd.sendline("mol color Structure ")
-            vmd.expect("vmd > ")
-            vmd.sendline("mol addrep top ")
-            vmd.expect("vmd > ")
-        else:
-            print(f"File {filename} is not a DCD file. Skipping.")
+    vmd.sendline(f"source {vmdsource}")
+    vmd.expect("vmd > ")
     return vmd
 
     # Helper functions for computing features and distances between domains
